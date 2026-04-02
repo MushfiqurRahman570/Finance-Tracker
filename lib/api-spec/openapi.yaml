@@ -322,6 +322,41 @@ paths:
                 items:
                   $ref: "#/components/schemas/Transaction"
 
+  /dashboard/monthly-history:
+    get:
+      operationId: getMonthlyHistory
+      tags: [dashboard]
+      summary: Get all months with transaction data (full history)
+      responses:
+        "200":
+          description: List of monthly summaries, newest first
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MonthHistoryItem"
+
+  /dashboard/month-detail:
+    get:
+      operationId: getMonthDetail
+      tags: [dashboard]
+      summary: Get full details for a specific month
+      parameters:
+        - name: month
+          in: query
+          required: true
+          schema:
+            type: string
+          description: "Month key in YYYY-MM format (e.g. 2026-04)"
+      responses:
+        "200":
+          description: Full month detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MonthDetail"
+
 components:
   schemas:
     HealthStatus:
@@ -535,3 +570,78 @@ components:
         - amount
         - percentage
         - transactionCount
+
+    MonthHistoryItem:
+      type: object
+      properties:
+        monthKey:
+          type: string
+          description: "YYYY-MM format"
+        monthLabel:
+          type: string
+          description: "Human readable, e.g. April 2026"
+        totalIncome:
+          type: number
+        totalExpenses:
+          type: number
+        netBalance:
+          type: number
+        transactionCount:
+          type: integer
+        incomeChange:
+          type: number
+        expenseChange:
+          type: number
+      required:
+        - monthKey
+        - monthLabel
+        - totalIncome
+        - totalExpenses
+        - netBalance
+        - transactionCount
+        - incomeChange
+        - expenseChange
+
+    MonthDetail:
+      type: object
+      properties:
+        monthKey:
+          type: string
+        monthLabel:
+          type: string
+        totalIncome:
+          type: number
+        totalExpenses:
+          type: number
+        netBalance:
+          type: number
+        transactionCount:
+          type: integer
+        incomeChange:
+          type: number
+        expenseChange:
+          type: number
+        expenseBreakdown:
+          type: array
+          items:
+            $ref: "#/components/schemas/CategoryBreakdownItem"
+        incomeBreakdown:
+          type: array
+          items:
+            $ref: "#/components/schemas/CategoryBreakdownItem"
+        transactions:
+          type: array
+          items:
+            $ref: "#/components/schemas/Transaction"
+      required:
+        - monthKey
+        - monthLabel
+        - totalIncome
+        - totalExpenses
+        - netBalance
+        - transactionCount
+        - incomeChange
+        - expenseChange
+        - expenseBreakdown
+        - incomeBreakdown
+        - transactions

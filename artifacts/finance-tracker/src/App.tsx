@@ -9,6 +9,8 @@ import Transactions from "@/pages/transactions";
 import Categories from "@/pages/categories";
 import AddTransaction from "@/pages/add-transaction";
 import EditTransaction from "@/pages/edit-transaction";
+import History from "@/pages/history";
+import MonthDetail from "@/pages/month-detail";
 
 const queryClient = new QueryClient();
 
@@ -20,6 +22,8 @@ function Router() {
         <Route path="/transactions" component={Transactions} />
         <Route path="/transactions/:id/edit" component={EditTransaction} />
         <Route path="/categories" component={Categories} />
+        <Route path="/history" component={History} />
+        <Route path="/history/:monthKey" component={MonthDetail} />
         <Route path="/add" component={AddTransaction} />
         <Route component={NotFound} />
       </Switch>

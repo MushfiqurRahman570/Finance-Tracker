@@ -140,6 +140,33 @@ export interface CategoryBreakdownItem {
   transactionCount: number;
 }
 
+export interface MonthHistoryItem {
+  /** YYYY-MM format */
+  monthKey: string;
+  /** Human readable, e.g. April 2026 */
+  monthLabel: string;
+  totalIncome: number;
+  totalExpenses: number;
+  netBalance: number;
+  transactionCount: number;
+  incomeChange: number;
+  expenseChange: number;
+}
+
+export interface MonthDetail {
+  monthKey: string;
+  monthLabel: string;
+  totalIncome: number;
+  totalExpenses: number;
+  netBalance: number;
+  transactionCount: number;
+  incomeChange: number;
+  expenseChange: number;
+  expenseBreakdown: CategoryBreakdownItem[];
+  incomeBreakdown: CategoryBreakdownItem[];
+  transactions: Transaction[];
+}
+
 export type ListTransactionsParams = {
   type?: ListTransactionsType;
   categoryId?: number;
@@ -188,4 +215,11 @@ export const GetCategoryBreakdownType = {
 
 export type GetRecentTransactionsParams = {
   limit?: number;
+};
+
+export type GetMonthDetailParams = {
+  /**
+   * Month key in YYYY-MM format (e.g. 2026-04)
+   */
+  month: string;
 };

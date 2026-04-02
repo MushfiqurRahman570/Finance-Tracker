@@ -305,3 +305,85 @@ export const GetRecentTransactionsResponseItem = zod.object({
 export const GetRecentTransactionsResponse = zod.array(
   GetRecentTransactionsResponseItem,
 );
+
+/**
+ * @summary Get all months with transaction data (full history)
+ */
+export const GetMonthlyHistoryResponseItem = zod.object({
+  monthKey: zod.string().describe("YYYY-MM format"),
+  monthLabel: zod.string().describe("Human readable, e.g. April 2026"),
+  totalIncome: zod.number(),
+  totalExpenses: zod.number(),
+  netBalance: zod.number(),
+  transactionCount: zod.number(),
+  incomeChange: zod.number(),
+  expenseChange: zod.number(),
+});
+export const GetMonthlyHistoryResponse = zod.array(
+  GetMonthlyHistoryResponseItem,
+);
+
+/**
+ * @summary Get full details for a specific month
+ */
+export const GetMonthDetailQueryParams = zod.object({
+  month: zod.coerce
+    .string()
+    .describe("Month key in YYYY-MM format (e.g. 2026-04)"),
+});
+
+export const GetMonthDetailResponse = zod.object({
+  monthKey: zod.string(),
+  monthLabel: zod.string(),
+  totalIncome: zod.number(),
+  totalExpenses: zod.number(),
+  netBalance: zod.number(),
+  transactionCount: zod.number(),
+  incomeChange: zod.number(),
+  expenseChange: zod.number(),
+  expenseBreakdown: zod.array(
+    zod.object({
+      categoryId: zod.number().nullish(),
+      categoryName: zod.string(),
+      categoryColor: zod.string(),
+      amount: zod.number(),
+      percentage: zod.number(),
+      transactionCount: zod.number(),
+    }),
+  ),
+  incomeBreakdown: zod.array(
+    zod.object({
+      categoryId: zod.number().nullish(),
+      categoryName: zod.string(),
+      categoryColor: zod.string(),
+      amount: zod.number(),
+      percentage: zod.number(),
+      transactionCount: zod.number(),
+    }),
+  ),
+  transactions: zod.array(
+    zod.object({
+      id: zod.number(),
+      type: zod.enum(["income", "expense"]),
+      amount: zod.number(),
+      description: zod.string(),
+      date: zod.string(),
+      categoryId: zod.number().nullish(),
+      categoryName: zod.string().nullish(),
+      categoryColor: zod.string().nullish(),
+      categoryIcon: zod.string().nullish(),
+      isRecurring: zod.boolean(),
+      recurringInterval: zod
+        .union([
+          zod.literal("daily"),
+          zod.literal("weekly"),
+          zod.literal("monthly"),
+          zod.literal("yearly"),
+          zod.literal(null),
+        ])
+        .nullish(),
+      notes: zod.string().nullish(),
+      createdAt: zod.string(),
+    }),
+  ),
+});

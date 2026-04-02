@@ -24,9 +24,12 @@ import type {
   DashboardSummary,
   ExportTransactionsParams,
   GetCategoryBreakdownParams,
+  GetMonthDetailParams,
   GetRecentTransactionsParams,
   HealthStatus,
   ListTransactionsParams,
+  MonthDetail,
+  MonthHistoryItem,
   MonthlyTrendItem,
   Transaction,
   TransactionList,
@@ -1334,6 +1337,175 @@ export function useGetRecentTransactions<
   },
 ): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
   const queryOptions = getGetRecentTransactionsQueryOptions(params, options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Get all months with transaction data (full history)
+ */
+export const getGetMonthlyHistoryUrl = () => {
+  return `/api/dashboard/monthly-history`;
+};
+
+export const getMonthlyHistory = async (
+  options?: RequestInit,
+): Promise<MonthHistoryItem[]> => {
+  return customFetch<MonthHistoryItem[]>(getGetMonthlyHistoryUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetMonthlyHistoryQueryKey = () => {
+  return [`/api/dashboard/monthly-history`] as const;
+};
+
+export const getGetMonthlyHistoryQueryOptions = <
+  TData = Awaited<ReturnType<typeof getMonthlyHistory>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getMonthlyHistory>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetMonthlyHistoryQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getMonthlyHistory>>
+  > = ({ signal }) => getMonthlyHistory({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getMonthlyHistory>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetMonthlyHistoryQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getMonthlyHistory>>
+>;
+export type GetMonthlyHistoryQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get all months with transaction data (full history)
+ */
+
+export function useGetMonthlyHistory<
+  TData = Awaited<ReturnType<typeof getMonthlyHistory>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getMonthlyHistory>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetMonthlyHistoryQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Get full details for a specific month
+ */
+export const getGetMonthDetailUrl = (params: GetMonthDetailParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/dashboard/month-detail?${stringifiedParams}`
+    : `/api/dashboard/month-detail`;
+};
+
+export const getMonthDetail = async (
+  params: GetMonthDetailParams,
+  options?: RequestInit,
+): Promise<MonthDetail> => {
+  return customFetch<MonthDetail>(getGetMonthDetailUrl(params), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetMonthDetailQueryKey = (params?: GetMonthDetailParams) => {
+  return [`/api/dashboard/month-detail`, ...(params ? [params] : [])] as const;
+};
+
+export const getGetMonthDetailQueryOptions = <
+  TData = Awaited<ReturnType<typeof getMonthDetail>>,
+  TError = ErrorType<unknown>,
+>(
+  params: GetMonthDetailParams,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getMonthDetail>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetMonthDetailQueryKey(params);
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getMonthDetail>>> = ({
+    signal,
+  }) => getMonthDetail(params, { signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getMonthDetail>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetMonthDetailQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getMonthDetail>>
+>;
+export type GetMonthDetailQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get full details for a specific month
+ */
+
+export function useGetMonthDetail<
+  TData = Awaited<ReturnType<typeof getMonthDetail>>,
+  TError = ErrorType<unknown>,
+>(
+  params: GetMonthDetailParams,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getMonthDetail>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetMonthDetailQueryOptions(params, options);
 
   const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
     queryKey: QueryKey;

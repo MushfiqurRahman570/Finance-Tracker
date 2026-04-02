@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { LayoutDashboard, List, Tags, PlusCircle, Wallet } from "lucide-react";
+import { LayoutDashboard, List, Tags, PlusCircle, Wallet, CalendarDays } from "lucide-react";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
@@ -8,6 +8,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     { href: "/", label: "Dashboard", icon: LayoutDashboard },
     { href: "/transactions", label: "Transactions", icon: List },
     { href: "/categories", label: "Categories", icon: Tags },
+    { href: "/history", label: "History", icon: CalendarDays },
   ];
 
   return (
