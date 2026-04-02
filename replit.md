@@ -1,3 +1,24 @@
+# Finance Tracker
+
+## Overview
+
+A full-stack personal finance and expense tracker app. Track income and expenses, visualize with charts, manage recurring transactions, organize by categories, and export to CSV.
+
+## Features
+- Dashboard with monthly summary, income vs expense bar chart, category pie chart, and recent transactions
+- Transactions list with search, filtering, and pagination
+- CSV export with filters
+- Categories management (create/edit/delete with colors and icons)
+- Add/edit transactions with category, recurring interval, date picker, and notes
+- Recurring transactions (daily/weekly/monthly/yearly)
+
+## Stack
+
+- **Frontend**: React + Vite, Recharts, Framer Motion, shadcn/ui, Wouter routing
+- **Backend**: Node.js + Express 5
+- **Database**: PostgreSQL + Drizzle ORM
+- **API contract**: OpenAPI 3.1 + Orval codegen (React Query hooks + Zod schemas)
+
 # Workspace
 
 ## Overview
